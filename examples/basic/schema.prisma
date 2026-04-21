@@ -1,0 +1,50 @@
+// Basic example showing how to wire up prisma-zodify.
+// Run `npx prisma generate --schema ./examples/basic/schema.prisma`
+// to produce Zod schemas under ./examples/basic/generated/zod.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+generator zod {
+  provider        = "prisma-zodify"
+  output          = "./generated/zod"
+  useDateCoercion = "true"
+  generateInputs  = "true"
+  decimalFormat   = "union"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+  OWNER
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  role      Role     @default(USER)
+  posts     Post[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Post {
+  id         String   @id @default(cuid())
+  title      String
+  content    String?
+  published  Boolean  @default(false)
+  views      Int      @default(0)
+  rating     Float?
+  tags       String[]
+  authorId   String
+  author     User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}

@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npx vitest *)",
+      "Bash(npx tsup *)",
+      "Bash(npx eslint *)",
+      "Bash(npm link *)",
+      "Bash(DATABASE_URL=\"postgresql://dummy\" ./node_modules/.bin/prisma generate --schema ./examples/basic/schema.prisma --generator zod)",
+      "Bash(./node_modules/.bin/prisma generate *)",
+      "Bash(cmd.exe //c \"prisma-zodify --help\")",
+      "Bash(cmd.exe //c *)",
+      "Bash(npx tsc *)"
+    ]
+  }
+}
